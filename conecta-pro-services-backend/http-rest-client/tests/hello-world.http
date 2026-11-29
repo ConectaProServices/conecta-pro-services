@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:3000
+
+### Sanidade: raiz da API → esperado: 200 OK
+GET {{baseUrl}}/
+
+### Sanidade: rota inexistente → esperado: 404 Not Found
+GET {{baseUrl}}/rota-inexistente-material-13

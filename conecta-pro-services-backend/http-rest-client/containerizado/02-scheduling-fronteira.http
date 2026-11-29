@@ -1,0 +1,13 @@
+@baseUrl = http://localhost:3000
+
+# Não há endpoint GET /schedulings/:id nem rota de confirmação implementados.
+### Serviço válido sintaticamente, mas ausente no catálogo → esperado: 404 Not Found
+POST {{baseUrl}}/schedulings
+Content-Type: application/json
+
+{
+  "customerId": "{{$guid}}",
+  "serviceId": "{{$guid}}",
+  "professionalId": "{{$guid}}",
+  "startsAt": "2030-01-01T14:00:00.000Z"
+}

@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:3000
+@serviceId = 33333333-3333-4333-8333-333333333333
+@customerId = {{$guid}}
+@professionalId = {{$guid}}
+@startsAt = 2030-01-01T14:00:00.000Z
+
+### UC01: solicitar agendamento → esperado: 201 Created
+# @name solicitarAgendamento
+POST {{baseUrl}}/schedulings
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "serviceId": "{{serviceId}}",
+  "professionalId": "{{professionalId}}",
+  "startsAt": "{{startsAt}}"
+}
+
+### O ID abaixo é extraído da resposta da requisição nomeada acima.
+@schedulingId = {{solicitarAgendamento.response.body.schedulingId}}
+
+### Campo obrigatório ausente → esperado: 400 Bad Request (ValidationPipe/IsUUID)
+POST {{baseUrl}}/schedulings
+Content-Type: application/json
+
+{
+  "serviceId": "{{serviceId}}",
+  "professionalId": "{{professionalId}}",
+  "startsAt": "{{startsAt}}"
+}
+
+### UUID inválido → esperado: 400 Bad Request (ValidationPipe/IsUUID)
+POST {{baseUrl}}/schedulings
+Content-Type: application/json
+
+{
+  "customerId": "uuid-invalido",
+  "serviceId": "{{serviceId}}",
+  "professionalId": "{{professionalId}}",
+  "startsAt": "{{startsAt}}"
+}
+
+### Campo extra descartado → esperado: 201 Created (ValidationPipe whitelist)
+POST {{baseUrl}}/schedulings
+Content-Type: application/json
+
+{
+  "customerId": "{{$guid}}",
+  "serviceId": "{{serviceId}}",
+  "professionalId": "{{$guid}}",
+  "startsAt": "{{startsAt}}",
+  "campoExtra": "deve ser descartado"
+}

@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:3000
+@customerId = {{$guid}}
+@serviceId = 33333333-3333-4333-8333-333333333333
+@professionalId = {{$guid}}
+@startsAt = 2030-01-01T14:00:00.000Z
+
+### Solicitar agendamento válido → esperado: 201 Created (@HttpCode CREATED)
+POST {{baseUrl}}/schedulings
+Content-Type: application/json
+
+{
+  "customerId": "{{customerId}}",
+  "serviceId": "{{serviceId}}",
+  "professionalId": "{{professionalId}}",
+  "startsAt": "{{startsAt}}"
+}
