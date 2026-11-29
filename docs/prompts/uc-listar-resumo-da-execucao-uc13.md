@@ -2,6 +2,8 @@
 
 Este texto conta, em linguagem corrida, tudo o que foi feito entre 2026-11-23 e o fim da sessão: o que o prompt pediu, o que foi entregue, o que deu errado no caminho e onde cada coisa está. Os números de issues, PRs e commits são os reais, obtidos durante a execução.
 
+> **Contexto:** este relato é do projeto CeliLac, não do backend Conecta Pro deste repositório. O resumo não registra o `owner/repo` do GitHub; os números de Issue, PR e Project abaixo são referências históricas sem link e precisam ser associados ao repositório de origem antes de serem reutilizados.
+
 ## 1. Ponto de partida
 
 O prompt `prompts/uc-listar.md` pede que um caso de uso de **listagem** seja levado da especificação à implementação verificada, reaproveitando o processo que o UC12 (Cadastrar Produto) já tinha ensinado. Ele funciona em duas etapas: primeiro especificar e parar para validação; só depois implementar.
@@ -32,8 +34,8 @@ Criei três documentos em `docs/planejamento/uc13-listar-produtos/`: a página d
 
 Com sua autorização, publiquei o planejamento. O processo seguiu o playbook da Fase A do método do projeto.
 
-- **Epic #104** e **Sub-Issues #105 a #117**, todas vinculadas ao Epic: a Fase A (#105), sete fatias (#106 a #112) e as fases C1 (#113), C2 (#114), D (#115), E (#116) e F (#117).
-- Todos os itens entraram no GitHub Project #6, com a primeira fatia em `Ready` e o resto em `Backlog`.
+- **Epic 104** e **Sub-Issues 105 a 117**, todas vinculadas ao Epic: a Fase A (105), sete fatias (106 a 112) e as fases C1 (113), C2 (114), D (115), E (116) e F (117).
+- Todos os itens entraram no GitHub Project 6, com a primeira fatia em `Ready` e o resto em `Backlog`.
 - Criei o `docs/uc/uc13/state.yaml`, que é a fonte da verdade do estado do caso de uso, e o relatório da Fase A.
 
 As sete fatias, cada uma com um comportamento observável: listar os ativos (F01), excluir os removidos (F02), lista vazia (F03), paginação (F04), ordenação (F05), paginação inválida (F06) e falha de persistência na consulta (F07).
@@ -82,16 +84,16 @@ Registro tudo, porque o prompt manda separar o que foi provado do que foi presum
 
 ## 10. O que aconteceu além do prompt
 
-- **Índice do UC.** Criei `docs/uc/uc13/README.md`, que aponta para todos os documentos, o código, os testes, as ADRs e os itens do GitHub (PR #121).
-- **O prompt foi versionado.** O `prompts/uc-listar.md` só existia na sua máquina. Versionei (PR #122) e corrigi o caminho do UC12 dentro dele, que apontava para um arquivo inexistente.
-- **Cenários `.http` do desenvolvimento.** Acrescentei a listagem a `http-rest-client/products/` e separei os arquivos em subpastas por caso de uso, `uc12-cadastrar-produto` e `uc13-listar-produtos` (PR #123). Os caminhos citados nos documentos do UC12 foram atualizados.
+- **Índice do UC.** Criei `docs/uc/uc13/README.md`, que aponta para todos os documentos, o código, os testes, as ADRs e os itens do GitHub (PR 121).
+- **O prompt foi versionado.** O `prompts/uc-listar.md` só existia na sua máquina. Versionei (PR 122) e corrigi o caminho do UC12 dentro dele, que apontava para um arquivo inexistente.
+- **Cenários `.http` do desenvolvimento.** Acrescentei a listagem a `http-rest-client/products/` e separei os arquivos em subpastas por caso de uso, `uc12-cadastrar-produto` e `uc13-listar-produtos` (PR 123). Os caminhos citados nos documentos do UC12 foram atualizados.
 - **Sincronização da sua pasta.** Seu repositório estava 57 commits atrás do `main`. Atualizei o `main` local e, para você ver o UC13 sem worktree, restaurei na sua pasta só os 90 arquivos do UC13 e os commitei na sua branch (`e93315b`). Seu trabalho do curso ficou intacto.
 - **Push da sua branch:** não foi feito. O remoto tinha um commit a mais que você não tinha, e você preferiu deixar o commit só local.
 
 ## 11. Onde está tudo
 
 - **No GitHub, no `main`:** especificação, estado, evidências, ADRs, código, testes e cenários. O ponto de entrada é `celilac-backend/docs/uc/uc13/README.md`.
-- **Issues e PRs:** Epic #104, issues #105 a #117, PRs #118 a #123, todos fechados ou integrados, e o Project #6 em `Done`.
+- **Issues e PRs:** Epic 104, issues 105 a 117, PRs 118 a 123, todos fechados ou integrados, e o Project 6 em `Done`.
 - **Na sua máquina:** o UC13 está na pasta de trabalho e no commit `e93315b`, só local, na branch `docs/curso-app-prompt-codex-m1b`.
 
 ## 12. O que ficou pendente

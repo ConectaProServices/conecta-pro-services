@@ -1,7 +1,7 @@
 # Por que um método, antes de começar
 
 > **Público:** estudantes de Ciência da Computação com Git e GitHub em nível básico, que vão trabalhar um caso de uso do próprio domínio com ajuda de um assistente de IA (inteligência artificial).
-> **Documento de apoio de:** [`uc-buscar.md`](./uc-buscar.md).
+> **Documento de apoio de:** prompt `uc-buscar.md` (não incluído neste repositório).
 > **Você vai:** entender o problema que motiva o método e se preparar para o primeiro passo. **Nada aqui exige conhecimento além de Git e GitHub básicos.** Os termos técnicos do método aparecem depois, um de cada vez, no momento em que forem necessários.
 
 ---
@@ -108,4 +108,4 @@ Você pode pedir ao assistente que **ajude a redigir** as regras do seu caso de 
 
 ---
 
-Próximo passo: o módulo 0 do curso (`method/didatico/curso/m00-o-caso-pronto.md`). Prompt de execução: [`uc-buscar.md`](./uc-buscar.md).
+Próximo passo: o módulo 0 do curso (`method/didatico/curso/m00-o-caso-pronto.md`). O prompt de execução relacionado é `uc-buscar.md`, que não está incluído neste repositório.

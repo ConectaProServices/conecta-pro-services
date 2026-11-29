@@ -1,8 +1,10 @@
 # UC14 — Buscar Produto por Identificador
 
-> **Situação:** especificação com as pendências P1 a P6 respondidas pelo estudante, gerada pela Etapa 1 de [`uc-buscar.md`](./uc-buscar.md) (Decisão A: o UC não existia). Aprovada pelo estudante para iniciar a Etapa 2.
-> **Moldado em:** [`uc-12.md`](../../docs/planejamento/uc12-cadastrar-produto/uc-12.md) (mesmas 13 seções).
+> **Situação:** especificação com as pendências P1 a P6 respondidas pelo estudante, gerada pela Etapa 1 do prompt `uc-buscar.md` (não incluído neste repositório; Decisão A: o UC não existia). Aprovada pelo estudante para iniciar a Etapa 2.
+> **Moldado em:** especificação UC12 do projeto CeliLac (`docs/planejamento/uc12-cadastrar-produto/uc-12.md`; não incluída neste repositório).
 > **Legenda:** **[confirmado]** = decidido pelo estudante nesta execução; **[candidato]** = proposta do assistente, precisa ser confirmada; **[existente]** = já consta no código ou em ADR do repositório.
+
+> **Limite de validação:** este artefato descreve o CeliLac, não o backend Conecta Pro deste workspace. O módulo `products` e as fontes CeliLac citadas não existem aqui; portanto, os elementos marcados como `[existente]` ou `[confirmado]` não foram conferidos contra o código deste repositório.
 
 ## Valores desta execução
 
@@ -113,6 +115,8 @@ As regras acima não substituem a especificação original do UC14.
 - Tratamento de ausência e de falha de persistência conforme os fluxos da seção 7.
 
 **Definido:** a busca é pública por enquanto; o erro `400` usa o formato do `ValidationPipe`; o pipe aceita qualquer versão de UUID, como o padrão do `ParseUUIDPipe` [confirmado].
+
+**Compatibilidade de implementação:** o `ParseUUIDPipe` padrão, isoladamente, não lança `InvalidProductIdException`; ele produz uma exceção HTTP de validação. Para cumprir também P6, a implementação precisa de um pipe próprio ou de uma tradução explícita da exceção, mantendo o corpo `400` aprovado. O teste de contrato deve verificar o status e o formato do corpo; não presuma que o pipe padrão satisfaz ambos os requisitos.
 
 **Não definido:** autenticação e permissões (fora do escopo).
 

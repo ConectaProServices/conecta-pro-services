@@ -2,7 +2,7 @@
 
 > **Público:** estudantes de Ciência da Computação com Git e GitHub em nível básico, que vão trabalhar um caso de uso do próprio domínio com ajuda de um assistente de IA (inteligência artificial).
 > **Documento de apoio de:** [`uc-alterar.md`](./uc-alterar.md), o prompt do UC15 (Alterar Produto). O método vale para qualquer caso de uso; o UC15 é o exemplo desta execução.
-> **Continua:** [`uc-buscar-por-que-este-metodo.md`](../uc-14/uc-buscar-por-que-este-metodo.md). Lá você viu **por que** afirmações sem prova são um problema. Aqui você aprende **como** se escreve uma prova que outra pessoa consegue conferir.
+> **Continua:** [`uc-buscar-por-que-este-metodo.md`](./uc-buscar-por-que-este-metodo.md). Lá você viu **por que** afirmações sem prova são um problema. Aqui você aprende **como** se escreve uma prova que outra pessoa consegue conferir.
 > **Você vai:** conhecer a tabela de cobertura, as regras para preenchê-la, a forma de registrar o que **não** será feito e **a estrutura de documentação que vai criar** no seu repositório.
 
 ---

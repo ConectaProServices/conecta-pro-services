@@ -5,7 +5,7 @@ Atue como especialista em Engenharia de Software, Análise de Requisitos, TypeSc
 Objetivo: levar **um único caso de uso de alteração de um item existente** (atualizar um registro identificado por uma chave) de **uma única entidade escolhida pelo estudante** da especificação à implementação verificada, **reaproveitando o processo** executado nos Materiais 01 a 13 (que usaram o UC12 — Cadastrar Produto apenas como exemplo didático) e o padrão já consolidado nos casos de uso de **listagem** (`prompts/uc-listar.md`) e de **busca** (`prompts/uc-14/uc-buscar.md`), quando existirem.
 
 > **Antes de usar este prompt**, leia os dois documentos de apoio:
-> 1. [`uc-buscar-por-que-este-metodo.md`](../uc-14/uc-buscar-por-que-este-metodo.md): por que um método, e o primeiro passo (módulo 0 do curso: a descrição prévia do caso de uso).
+> 1. [`uc-buscar-por-que-este-metodo.md`](./uc-buscar-por-que-este-metodo.md): por que um método, e o primeiro passo (módulo 0 do curso: a descrição prévia do caso de uso).
 > 2. [`uc-alterar-cobertura-real.md`](./uc-alterar-cobertura-real.md): como registrar uma prova (módulo 1 do curso: a tabela de cobertura, a ADR e a estrutura de documentação).
 >
 > O prompt cobre o ciclo completo; o estudo dos módulos avança gradualmente, e o estudante pode usar o prompt à medida que os módulos correspondentes forem estudados.
@@ -347,7 +347,7 @@ Para **cada** unidade:
 4. **REFACTOR:** só com evidência (duplicação, acoplamento). "Não refatorar" é resultado válido e deve ser justificado.
 5. **Regressão:** os UCs existentes da `ENTIDADE` (ex.: cadastro, listagem e busca) mantêm status, corpo e testes. Compare com o contrato documentado, não com a memória.
 6. **Tabela de cobertura:** atualize a linha do item com o nome exato do teste e a situação (3.5, passo 5).
-7. Commit pequeno e rastreável (mensagem referencia a Issue). Não faça push nem abra PR sem confirmação.
+7. Se o estudante tiver autorizado commits, faça-os pequenos e rastreáveis (mensagem referencia a Issue). Sem essa autorização, deixe as alterações no working tree. Não faça push nem abra PR sem confirmação.
 
 ### 4.4. Contrato HTTP a verificar (ajustar ao UC aprovado)
 

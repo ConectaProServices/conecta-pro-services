@@ -276,7 +276,7 @@ Para **cada** unidade:
 3. **GREEN:** implemente o mínimo; rode o mesmo teste e a suíte relacionada; **cole a saída real**.
 4. **REFACTOR:** só com evidência (duplicação, acoplamento). "Não refatorar" é resultado válido e deve ser justificado.
 5. **Regressão:** os UCs existentes da `ENTIDADE` (ex.: o cadastro) mantêm status, corpo e testes. Compare com o contrato documentado, não com a memória.
-6. Commit pequeno e rastreável (mensagem referencia a Issue). Não faça push nem abra PR sem confirmação.
+6. Se o estudante tiver autorizado commits, faça-os pequenos e rastreáveis (mensagem referencia a Issue). Sem essa autorização, deixe as alterações no working tree. Não faça push nem abra PR sem confirmação.
 
 ### 4.4. Contrato HTTP a verificar (ajustar ao UC aprovado)
 
