@@ -4,7 +4,7 @@
 - **Fatia:** F01 — tela inicial de autenticação
 - **Execução:** 2026-12-01
 - **Branch:** `feature/26-uc06-f01-autenticar-usuario`
-- **Status:** implementação e verificações concluídas; F01 validada pela pessoa usuária e cinco commits publicados. A associação explícita da branch à issue #26 em Development ainda está pendente.
+- **Status:** implementação e verificações concluídas; F01 validada pela pessoa usuária. A branch foi publicada e o PR #27 está aberto como rascunho. A associação explícita da branch à issue #26 em Development ainda não foi confirmada.
 
 ## Decisões aprovadas
 
@@ -115,9 +115,8 @@ O primeiro build apresentou erro de tipo para `node:fs` no teste de `index.html`
 ## GitHub e publicação
 
 - A issue principal #25 está aberta, tem labels `enhancement`, `type:epic` e `uc06`, e possui a sub-issue #26 `[SUB01] F01 — Navegação inicial para Login`. A relação pai-filho foi confirmada.
-- Os cinco commits desta entrega foram publicados em `feature/26-uc06-f01-autenticar-usuario`; o HEAD remoto é `0a95577128edba784709a99249c477bbbfe6c3b3`. A branch antiga `feature/25-uc06-autenticar-usuario` foi preservada no commit-base `7d08b703fdb9f6902efe252d3c9216d8bd437d12`.
+- A branch `feature/26-uc06-f01-autenticar-usuario` foi publicada até `e344230`; o PR #27 está aberto como rascunho, com seis commits, para `main`. A branch antiga `feature/25-uc06-autenticar-usuario` foi preservada no commit-base `7d08b703fdb9f6902efe252d3c9216d8bd437d12`.
 - A associação explícita da branch à #26 na seção Development ainda não foi confirmada. O corpo atual da #26 está desatualizado e ainda diz que os commits não foram publicados.
-- Nenhum Pull Request foi criado.
 
 ## Commits locais
 
@@ -128,5 +127,6 @@ O primeiro build apresentou erro de tipo para `node:fs` no teste de `index.html`
 | `054cd93` | Teste RED de CA05 |
 | `a3afbc9` | GREEN de F01 e atualização dos documentos relacionados |
 | `0a95577` | Evidências e acompanhamento da issue F01 |
+| `e344230` | Atualiza os registros de issue tracking de F01 |
 
 O `state.yaml` permanece provisório, sem validador canônico; o estado `validada` registrado para F01 reflete o aceite da pessoa usuária, não uma validação por esquema.
