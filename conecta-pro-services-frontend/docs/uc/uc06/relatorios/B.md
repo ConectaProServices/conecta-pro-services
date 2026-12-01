@@ -5,7 +5,7 @@
 - **Execução:** 2026-12-01, a partir de `2026-12-01T17:37:42Z`
 - **Commit-base:** `7d08b703fdb9f6902efe252d3c9216d8bd437d12`
 - **Branch:** `feature/25-uc06-autenticar-usuario`
-- **Status:** verificações da base aprovadas; aguardando validação da pessoa estudante antes da etapa 3.
+- **Status:** verificações da base aprovadas e validadas pela pessoa estudante; etapa 3 iniciada após a aprovação.
 
 ## Ambiente e ferramentas
 
@@ -144,12 +144,12 @@ O comando `git ls-files -- conecta-pro-services-frontend/.env.example` listou:
 conecta-pro-services-frontend/.env.example
 ```
 
-O exemplo contém somente `VITE_API_BASE_URL=http://localhost:3000`, sem credenciais. O arquivo está adicionado ao index do Git, mas ainda não foi commitado. `.env` contém o mesmo endereço de desenvolvimento e permanece ignorado.
+O exemplo contém somente `VITE_API_BASE_URL=http://localhost:3000`, sem credenciais. No momento da evidência estava no index do Git e foi incluído depois no commit `364a980`. `.env` contém o mesmo endereço de desenvolvimento e permanece ignorado.
 
 ## Interpretação e limites
 
 - Instalação, pares de dependências, lint, build e resposta HTTP da base foram verificados.
 - O HTTP 200 comprova que o servidor Vite entrega o documento HTML; não comprova uma tela do UC06 nem comportamento de autenticação.
-- O template demonstrativo do Vite foi mantido, conforme o prompt. A tela, rota e testes do UC06 não foram antecipados.
-- Não há suíte de testes do frontend; a preparação de testes e as fatias pertencem à etapa 3.
+- No momento desta fase, o template demonstrativo foi mantido; F01 foi iniciada posteriormente após validação.
+- A preparação da suíte e F01 são registradas em `docs/uc/uc06/relatorios/C.md` e `D.md`.
 - `state.yaml` continua marcado como provisório porque o workspace não contém `method/`, `METODO/`, o modelo nem os validadores canônicos; não havia fonte para copiar nem script de método para executar. A edição do corpo da issue #25 também não foi concluída.

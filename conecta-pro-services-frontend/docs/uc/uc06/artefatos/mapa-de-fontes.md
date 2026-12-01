@@ -3,7 +3,7 @@
 - **Data da consulta:** 2026-12-01
 - **Commit-base observado:** `7d08b703fdb9f6902efe252d3c9216d8bd437d12`
 - **Branch observada:** `feature/25-uc06-autenticar-usuario`
-- **Estado do diretório:** scaffold e documentação do frontend em andamento; `.env.example` foi adicionado ao index, sem commit.
+- **Estado do diretório:** base comprometida em `364a980`; commits RED de F01 em `01238ac` e `054cd93`; GREEN de F01 ainda não commitado.
 
 ## Fontes
 
@@ -16,25 +16,26 @@
 | Perfil do projeto | `project-profile.md` registra a API, a stack atual e as lacunas observadas. | O frontend usa React, Vite e TypeScript; a base e suas evidências estão em `conecta-pro-services-frontend/docs/uc/uc06/relatorios/B.md`. |
 | Documentação do domínio | `docs/visao-geral.md`, `docs/planejamento/01/` e `docs/tmp_desenv_corporativo/Desenvolvimento-Sistema-Corporativo-main/`. | Identidade e Usuário aparecem como contexto arquitetural; não há especificação de login. Há menções a autenticação/JWT como trabalho futuro. |
 | Código do backend | `package.json`, `src/main.ts`, `src/app.controller.ts`, `src/app.module.ts` e `src/modules/scheduling/controllers/scheduling.controller.ts`. | A superfície HTTP observada é `GET /` e `POST /schedulings`; porta padrão `3000`, configurável por `PORT`. Não foi localizado módulo ou endpoint de auth. |
-| Issues | Antes de UC06, foram listadas as 13 issues existentes e a busca semântica por autenticação/login/JWT retornou zero resultados. | A pessoa estudante informou a issue #25; ela está aberta em Backlog. A busca sem resultados não prova ausência absoluta. |
-| Labels e Projects | Encontrados os labels `enhancement`, `type:epic` e labels `uc01`–`uc05`; a página da organização mostrou zero projetos abertos e zero fechados. | Não foi criado label nem Project. |
+| Issues | Antes de UC06, foram listadas as 13 issues existentes e a busca semântica por autenticação/login/JWT retornou zero resultados. | A issue #25 está aberta em Backlog; a consulta atual confirma labels `enhancement`, `type:epic` e `uc06`, sem sub-issues. |
+| Labels e Projects | Confirmados os labels `enhancement`, `type:epic`, `uc06` e os labels `uc01`–`uc05`. | Não foi criado label nem Project. |
 
 ## Descrição preliminar aprovada
 
-Ator: Usuário nos papéis Cliente ou Prestador. Fluxo desta entrega: abrir `/login` (ou acessar `/` e ser redirecionado), preencher e-mail e senha e enviar; a interface apenas apresenta o formulário, sem autenticar ou chamar a API. A rota `/login`, o redirecionamento de `/` e o título “Login” foram escolhidos para F01 após a pessoa pedir a recomendação. Restrições propostas: não enviar requisição e não guardar credenciais/token nem proteger rotas. A resposta a credenciais inválidas permanece pendente porque não existe contrato no backend.
+Ator: Usuário nos papéis Cliente ou Prestador. Fluxo desta entrega: abrir `/login` (ou acessar `/` e ser redirecionado), preencher e-mail e senha e enviar; a interface apenas apresenta o formulário, sem autenticar ou chamar a API. A rota `/login`, o redirecionamento de `/`, o título “Login” e o idioma `pt-BR` foram escolhidos para F01 a partir das respostas da pessoa estudante. Restrições propostas: não enviar requisição e não guardar credenciais/token nem proteger rotas. A resposta a credenciais inválidas permanece pendente porque não existe contrato no backend.
 
 ## Proposta para GitHub
 
 - Issue principal informada pela pessoa estudante: [#25 — UC06 Autenticação](https://github.com/ConectaProServices/conecta-pro-services/issues/25). O título difere do título local “Autenticar usuário”.
-- Labels existentes sugeridos: `enhancement` e `type:epic`. Não existe label `uc06`.
-- A página pública da #25 não apresenta descrição nem labels. A pessoa estudante autorizou incluir a descrição aprovada, mas a edição não foi concluída: a tentativa pela interface não abriu o controle de edição e os conectores disponíveis permitem leitura/criação, não atualização do corpo de uma issue existente.
-- A branch `feature/25-uc06-autenticar-usuario` foi criada a partir de `main` e publicada no remoto. O número da issue consta no nome; contudo, a página da issue ainda informa “No branches or pull requests”, então o vínculo no painel Development não está confirmado.
-- Não foi criado Project ou sub-issue. As alterações locais atuais ainda não foram commitadas nem publicadas em um Pull Request (PR — proposta de mudança).
+- A issue #25 possui labels `enhancement`, `type:epic` e `uc06`, mas continua sem descrição.
+- A branch `feature/25-uc06-autenticar-usuario` foi publicada anteriormente, mas o ref remoto ainda aponta para o commit-base `7d08b70`; a issue não mostra vínculo de branch. Os commits locais mais recentes ainda não foram enviados.
+- A pessoa estudante pediu criar uma sub-issue de F01 vinculada à #25. Isso não foi concluído: o conector de escrita GitHub pediu autenticação; a tentativa de interface selecionou outra guia do navegador e foi interrompida sem mutações. A issue #25 continua sem sub-issues.
+- Não foi criado Project. A publicação em Pull Request (PR — proposta de mudança) está pendente até haver sub-issue e vínculo verificável.
 
 ## Evidências e pendências
 
 - Validadores `check-state.sh` e `check-links.mjs`: indisponíveis, pois `method/` e seus scripts não existem no workspace.
 - Instalação congelada com verificação estrita de pares, dependências, lint, build, servidor HTTP e configuração Git: executados e registrados em `docs/uc/uc06/relatorios/B.md`.
-- Testes e fatias do UC06: ainda não implementados; a base mantém o conteúdo demonstrativo do Vite.
-- A interface da issue #25 não foi atualizada; o vínculo da branch no painel Development também não está confirmado.
+- Preparação do executor e teste de fumaça: `docs/uc/uc06/relatorios/C.md`.
+- F01 implementada e verificada localmente: `docs/uc/uc06/relatorios/D.md`; F02 ainda não começou.
+- A descrição da issue #25 não foi atualizada; sub-issue e vínculo da branch permanecem pendentes.
 - Aceite individual da ADR-001: pendente.

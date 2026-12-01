@@ -19,4 +19,4 @@ pnpm build
 
 O endereço da API de desenvolvimento é configurado por `VITE_API_BASE_URL` em `.env`. Use `.env.example` como referência; essa variável é pública no bundle do navegador e não pode conter segredos. A interface atual ainda não consome a API nem realiza autenticação.
 
-O conteúdo demonstrativo gerado pelo Vite permanece intencionalmente até a validação do material inicial; ele não representa uma tela do UC06.
+F01 apresenta o título “Login” em `/login` e redireciona `/` para essa rota. O formulário e a autenticação não fazem parte desta fatia. CSS e ativos demonstrativos não utilizados do template Vite ainda permanecem no projeto.

@@ -5,7 +5,7 @@
 - **Execução:** 2026-12-01; verificações concluídas até `2026-12-01T17:47:49Z`
 - **Commit-base:** `7d08b703fdb9f6902efe252d3c9216d8bd437d12`
 - **Branch:** `feature/25-uc06-autenticar-usuario`
-- **Status:** executor validado; aguardando validação antes de iniciar as fatias F01 e F02.
+- **Status:** executor validado pela pessoa estudante; F01 iniciada depois da aprovação.
 
 ## Ferramentas
 
@@ -51,7 +51,7 @@ Test Files  1 passed (1)
 
 **Código de saída:** `0`.
 
-O teste `src/App.test.tsx` renderiza o template atual e procura o cabeçalho acessível `Get started`.
+Na preparação, `src/App.test.tsx` renderizou o template Vite e procurou o cabeçalho acessível `Get started`. Durante F01, o teste passou a conferir o título “Login”; o histórico RED/GREEN está registrado em `docs/uc/uc06/relatorios/D.md`.
 
 ### Mutação deliberada
 
@@ -89,7 +89,7 @@ Essa conferência **não é TDD**: a tela demonstrativa já existia quando o tes
 ## Alterações e limites
 
 - Incluídos Vitest, React Testing Library e jsdom; configurados o script `test`, o ambiente jsdom e a limpeza entre testes.
-- A demonstração gerada pelo Vite foi preservada, conforme combinado. Nenhuma tela do UC06 foi implementada.
-- O teste só observa se o cabeçalho do template é renderizado no DOM simulado. Não verifica aparência real, rotas, acessibilidade completa, autenticação, requisições nem persistência de dados.
+- A demonstração gerada pelo Vite foi preservada durante a preparação do executor. F01 a substituiu como tela inicial.
+- O teste de fumaça só verifica um título no DOM simulado. Não verifica aparência real, rotas, acessibilidade completa, autenticação, requisições nem persistência de dados.
 - A execução de teste simulado não substitui navegador real.
-- As fatias F01/F02 ainda não começaram; não foram feitos commits nem alterações nas issues.
+- F01 foi iniciada e seus resultados estão em D. F02 ainda não começou.
