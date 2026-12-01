@@ -3,8 +3,8 @@
 - **Caso de uso:** UC06 — Autenticar usuário
 - **Fatia:** F01 — tela inicial de autenticação
 - **Execução:** 2026-12-01
-- **Branch local:** `feature/25-uc06-autenticar-usuario`
-- **Status:** implementação e verificações locais concluídas; aguardando validação. A associação a uma sub-issue e a publicação dos commits continuam pendentes.
+- **Branch:** `feature/26-uc06-f01-autenticar-usuario`
+- **Status:** implementação e verificações concluídas; F01 validada pela pessoa usuária e cinco commits publicados. A associação explícita da branch à issue #26 em Development ainda está pendente.
 
 ## Decisões aprovadas
 
@@ -114,10 +114,10 @@ O primeiro build apresentou erro de tipo para `node:fs` no teste de `index.html`
 
 ## GitHub e publicação
 
-- A issue principal #25 foi consultada: está aberta, tem labels `enhancement`, `type:epic` e `uc06`, e ainda não possui sub-issues.
-- O branch remoto `feature/25-uc06-autenticar-usuario` existe, mas aponta para o commit-base `7d08b703fdb9f6902efe252d3c9216d8bd437d12`. Os commits recentes e a implementação F01 estão apenas no repositório local.
-- A sub-issue de F01 e sua associação à #25 não foram criadas. O conector de escrita GitHub não está autenticado; a tentativa pela interface do navegador selecionou outra guia, então a ação foi interrompida sem criar issue nem alterar o relacionamento.
-- Não publicar os commits até a sub-issue ser criada e o vínculo da branch poder ser confirmado.
+- A issue principal #25 está aberta, tem labels `enhancement`, `type:epic` e `uc06`, e possui a sub-issue #26 `[SUB01] F01 — Navegação inicial para Login`. A relação pai-filho foi confirmada.
+- Os cinco commits desta entrega foram publicados em `feature/26-uc06-f01-autenticar-usuario`; o HEAD remoto é `0a95577128edba784709a99249c477bbbfe6c3b3`. A branch antiga `feature/25-uc06-autenticar-usuario` foi preservada no commit-base `7d08b703fdb9f6902efe252d3c9216d8bd437d12`.
+- A associação explícita da branch à #26 na seção Development ainda não foi confirmada. O corpo atual da #26 está desatualizado e ainda diz que os commits não foram publicados.
+- Nenhum Pull Request foi criado.
 
 ## Commits locais
 
@@ -127,5 +127,6 @@ O primeiro build apresentou erro de tipo para `node:fs` no teste de `index.html`
 | `01238ac` | Testes RED de CA01 e RF03 |
 | `054cd93` | Teste RED de CA05 |
 | `a3afbc9` | GREEN de F01 e atualização dos documentos relacionados |
+| `0a95577` | Evidências e acompanhamento da issue F01 |
 
-O `state.yaml` permanece provisório, sem validador canônico; F01 continua `em_andamento` até a validação.
+O `state.yaml` permanece provisório, sem validador canônico; o estado `validada` registrado para F01 reflete o aceite da pessoa usuária, não uma validação por esquema.
