@@ -126,6 +126,6 @@ O primeiro build apresentou erro de tipo para `node:fs` no teste de `index.html`
 | `364a980` | Base React/Vite, testes de fumaça e relatório das etapas anteriores |
 | `01238ac` | Testes RED de CA01 e RF03 |
 | `054cd93` | Teste RED de CA05 |
-| — | GREEN de F01 e documentos de decisão ainda não commitados |
+| `a3afbc9` | GREEN de F01 e atualização dos documentos relacionados |
 
 O `state.yaml` permanece provisório, sem validador canônico; F01 continua `em_andamento` até a validação.

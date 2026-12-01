@@ -3,7 +3,7 @@
 - **Data da consulta:** 2026-12-01
 - **Commit-base observado:** `7d08b703fdb9f6902efe252d3c9216d8bd437d12`
 - **Branch observada:** `feature/25-uc06-autenticar-usuario`
-- **Estado do diretório:** base comprometida em `364a980`; commits RED de F01 em `01238ac` e `054cd93`; GREEN de F01 ainda não commitado.
+- **Estado do diretório:** base comprometida em `364a980`; REDs de F01 em `01238ac` e `054cd93`; GREEN de F01 em `a3afbc9`. Os commits locais ainda não foram publicados.
 
 ## Fontes
 
