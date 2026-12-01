@@ -1,0 +1,16 @@
+# Rascunho provisório: não há modelo nem validador state.yaml no repositório.
+# Não tratar como estado validado; substituir/adaptar quando a fonte canônica estiver disponível.
+uc: UC06
+nome: Autenticar usuário
+arquetipo: autenticar
+issue_principal: 25
+branch: feature/26-uc06-f01-autenticar-usuario
+fatias:
+  - id: F01
+    nome: Tela inicial de autenticação
+    estado: validada
+    issue: 26
+  - id: F02
+    nome: Formulário sem autenticação real
+    estado: planejada
+    issue: null
