@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DataSource } from 'typeorm';
 import { SchedulingEntity } from '../infraestructure/persistence/scheduling/scheduling.orm-entity.js';
+import { UserEntity } from '../modules/identity/entities/user.orm-entity.js';
 
 // Resolve as migrations a partir da localização deste arquivo:
 // - desenvolvimento (CLI via ts-node): src/database/migrations/*.ts
@@ -18,7 +19,7 @@ export default new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  entities: [SchedulingEntity],
+  entities: [SchedulingEntity, UserEntity],
   migrations: [join(dirname(currentFile), 'migrations', `*.${migrationsExtension}`)],
   synchronize: false,
 });
