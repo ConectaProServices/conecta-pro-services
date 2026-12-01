@@ -1,0 +1,8 @@
+@baseUrl = http://localhost:3000
+
+# Pré-requisito: serviço api em execução e postgres healthy no Docker Compose.
+### Raiz da API → esperado: 200 OK
+GET {{baseUrl}}/
+
+### Rota inexistente → esperado: 404 Not Found
+GET {{baseUrl}}/rota-inexistente-material-13

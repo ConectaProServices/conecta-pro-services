@@ -6,7 +6,7 @@ Use este guia **depois** de executar o prompt do Material 13, para conferir por 
 
 > Registre a saída real de cada passo. Não marque um item como concluído apenas porque o comando "rodou": confira o **resultado esperado**.
 >
-> Todos os comandos são **não destrutivos**, exceto o passo 5, que grava até dois registros por execução em tabela do caso de uso (via `POST`) e, com `--durability`, reinicia **somente a API**.
+> Os passos de inspeção são somente leitura. No passo 5, o script pode gravar até dois registros por execução (via `POST`) e, com `--durability`, reinicia **somente a API**. O `docker compose up -d --build <API>` também pode iniciar dependências e recriar contêineres: antes de executá-lo, confirme o alvo do banco e que a inicialização da aplicação não aplica alterações de schema automaticamente.
 
 ---
 
@@ -116,7 +116,7 @@ echo "código de saída: $?"
 ./http-rest-client/containerizado/run-checks.sh --durability
 echo "código de saída: $?"
 ```
-**Esperado:** além do passo anterior, `API voltou (200)` e `registro após restart` com `ok`. O PostgreSQL **não** é reiniciado.
+**Esperado:** além dos checks anteriores, a API volta a responder `200` e o mesmo registro continua presente após o restart, sem reiniciar o PostgreSQL. Use as mensagens e o código de saída definidos pelo script do projeto; a execução só passa se terminar sem falhas.
 
 ### 5.5 Prova de que o script detecta falha
 ```bash
@@ -185,7 +185,7 @@ Cole no PR a saída real (sem senhas):
 - [ ] SQL antes e depois do restart da API (mesmo registro)
 - [ ] `pnpm test` e `pnpm test:integration` com os números obtidos
 - [ ] Suíte E2E registrada como não executada, com o motivo (ou executada com o banco confirmado)
-- [ ] `git status` limpo; `git diff --staged` somente com arquivos de `http-rest-client/`
+- [ ] `git status` limpo após o commit; antes dele, o diff contém somente os entregáveis desta atividade (`http-rest-client/` e, se fizerem parte do PR, os artefatos em `<DIR_M13>/`)
 - [ ] Sem `.env`, senhas ou tokens no diff
 
 ---
