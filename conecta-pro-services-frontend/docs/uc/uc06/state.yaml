@@ -4,7 +4,7 @@ uc: UC06
 nome: Autenticar usuário
 arquetipo: autenticar
 issue_principal: 25
-branch: feature/26-uc06-f01-autenticar-usuario
+branch: feature/28-uc06-f02-formulario-login
 fatias:
   - id: F01
     nome: Tela inicial de autenticação
@@ -12,5 +12,5 @@ fatias:
     issue: 26
   - id: F02
     nome: Formulário sem autenticação real
-    estado: planejada
-    issue: null
+    estado: em_andamento
+    issue: 28
