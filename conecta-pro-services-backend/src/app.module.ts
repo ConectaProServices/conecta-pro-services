@@ -5,6 +5,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { SchedulingModule } from './modules/scheduling/scheduling.module.js';
+import { IdentityModule } from './modules/identity/identity.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,6 +31,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       }),
     }),
     SchedulingModule,
+    IdentityModule,
   ],
   controllers: [AppController],
   providers: [AppService],

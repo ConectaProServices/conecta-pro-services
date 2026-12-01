@@ -10,6 +10,7 @@ import { SchedulingAlreadyConfirmedException } from '../exceptions/scheduling-al
 import { ServiceNotAvailableException } from '../exceptions/service-not-available.exception.js';
 import { SameParticipantSchedulingException } from '../exceptions/same-participant-scheduling.exception.js';
 import { CustomerDailySchedulingLimitException } from '../exceptions/customer-daily-scheduling-limit.exception.js';
+import { UserEmailAlreadyExistsException } from '../exceptions/user-email-already-exists.exception.js';
 
 const DOMAIN_EXCEPTION_STATUS = new Map<any, HttpStatus>([
   [CatalogServiceNotFoundException, HttpStatus.NOT_FOUND],
@@ -20,6 +21,7 @@ const DOMAIN_EXCEPTION_STATUS = new Map<any, HttpStatus>([
   [CustomerDailySchedulingLimitException, HttpStatus.CONFLICT],
   [SchedulingAlreadyConfirmedException, HttpStatus.CONFLICT],
   [SameParticipantSchedulingException, HttpStatus.UNPROCESSABLE_ENTITY],
+  [UserEmailAlreadyExistsException, HttpStatus.CONFLICT],
 ]);
 
 @Catch()

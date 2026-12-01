@@ -3,6 +3,8 @@ import { DataSource } from 'typeorm';
 import { CreateSchedulings1793060000000 } from '../../src/database/migrations/1793060000000-CreateScheduling.js';
 import { EnforceCustomerDailySchedulingLimit1793070000000 } from '../../src/database/migrations/1793070000000-EnforceCustomerDailySchedulingLimit.js';
 import { SchedulingEntity } from '../../src/infraestructure/persistence/scheduling/scheduling.orm-entity.js';
+import { UserEntity } from '../../src/modules/identity/entities/user.orm-entity.js';
+import { CreateIdentityUsers1793080000000 } from '../../src/database/migrations/1793080000000-CreateIdentityUsers.js';
 
 export interface TestDatabaseConfig {
   host: string;
@@ -56,8 +58,12 @@ export function createTestDataSource(config: TestDatabaseConfig): DataSource {
     username: config.username,
     password: config.password,
     database: config.database,
-    entities: [SchedulingEntity],
-    migrations: [CreateSchedulings1793060000000, EnforceCustomerDailySchedulingLimit1793070000000],
+    entities: [SchedulingEntity, UserEntity],
+    migrations: [
+      CreateSchedulings1793060000000,
+      EnforceCustomerDailySchedulingLimit1793070000000,
+      CreateIdentityUsers1793080000000,
+    ],
     synchronize: false,
     logging: false,
   });
