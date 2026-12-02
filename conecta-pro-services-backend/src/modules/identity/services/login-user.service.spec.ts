@@ -24,12 +24,17 @@ describe('LoginUserService.login (UC06 F04)', () => {
     const userRepository: IUserRepository = {
       findByEmail: findByEmailMock,
       save: vi.fn(async (account) => account),
+      findById: vi.fn(async () => null),
     };
     const passwordHasher: IPasswordHasher = {
       hash: vi.fn(async () => user.passwordHash),
       verify: verifyMock,
     };
-    const sessionRepository: ISessionRepository = { save: saveMock };
+    const sessionRepository: ISessionRepository = {
+      save: saveMock,
+      findByTokenHash: vi.fn(async () => null),
+      revokeByTokenHash: vi.fn(async () => undefined),
+    };
     const service = new LoginUserService(userRepository, passwordHasher, sessionRepository);
 
     const result = await service.login(input);
@@ -61,9 +66,13 @@ describe('LoginUserService.login (UC06 F04)', () => {
     const verifyMock = vi.fn(async (_hash: string, password: string) => password === 'correct-pass');
     const saveMock = vi.fn(async (session: SessionRecord) => session);
     const service = new LoginUserService(
-      { findByEmail: findByEmailMock, save: vi.fn(async (account) => account) },
+      { findByEmail: findByEmailMock, save: vi.fn(async (account) => account), findById: vi.fn(async () => null) },
       { hash: vi.fn(async () => 'unused'), verify: verifyMock },
-      { save: saveMock },
+      {
+        save: saveMock,
+        findByTokenHash: vi.fn(async () => null),
+        revokeByTokenHash: vi.fn(async () => undefined),
+      },
     );
 
     const attempts = [

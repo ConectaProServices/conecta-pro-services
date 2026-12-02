@@ -2,7 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import type { Repository } from 'typeorm';
 import { UserEmailAlreadyExistsException } from '../../../common/exceptions/user-email-already-exists.exception.js';
-import type { IUserRepository, UserAccount } from '../../../modules/identity/repositories/user.repository.interface.js';
+import type {
+  IUserRepository,
+  UserAccount,
+} from '../../../modules/identity/repositories/user.repository.interface.js';
 import { UserEntity } from '../../../modules/identity/entities/user.orm-entity.js';
 
 const UNIQUE_VIOLATION = '23505';
@@ -30,6 +33,10 @@ export class TypeOrmUserRepository implements IUserRepository {
     return this.repository.findOneBy({ email });
   }
 
+  findById(userId: string): Promise<UserAccount | null> {
+    return this.repository.findOneBy({ userId });
+  }
+
   private isEmailUniqueViolation(error: unknown): boolean {
     if (typeof error !== 'object' || error === null) {
       return false;
@@ -42,6 +49,9 @@ export class TypeOrmUserRepository implements IUserRepository {
         ? (driverError as Record<string, unknown>)
         : candidate;
 
-    return databaseError.code === UNIQUE_VIOLATION && databaseError.constraint === USER_EMAIL_UNIQUE_INDEX;
+    return (
+      databaseError.code === UNIQUE_VIOLATION &&
+      databaseError.constraint === USER_EMAIL_UNIQUE_INDEX
+    );
   }
 }

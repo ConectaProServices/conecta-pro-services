@@ -12,3 +12,21 @@ export function getSessionCookieOptions(secure: boolean): CookieOptions {
     secure,
   };
 }
+
+export function getSessionToken(
+  cookieHeader: string | undefined,
+): string | undefined {
+  if (!cookieHeader) {
+    return undefined;
+  }
+
+  const cookiePrefix = `${SESSION_COOKIE_NAME}=`;
+  for (const cookie of cookieHeader.split(';')) {
+    const trimmedCookie = cookie.trim();
+    if (trimmedCookie.startsWith(cookiePrefix)) {
+      return trimmedCookie.slice(cookiePrefix.length) || undefined;
+    }
+  }
+
+  return undefined;
+}
