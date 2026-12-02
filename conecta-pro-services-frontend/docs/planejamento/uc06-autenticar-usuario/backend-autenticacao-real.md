@@ -1,9 +1,9 @@
 # UC06 — Planejamento da autenticação real no backend
 
-- **Status:** F03 integrada à `main` pela PR #33; F04 implementada e validada localmente na branch da #31
+- **Status:** F03 integrada à `main` pela PR #33; F04 validada e aberta para revisão na PR #34
 - **Data:** 2026-12-01
 - **Base:** [ADR-002](../../adr/ADR-002-contrato-autenticacao-real-uc06.md) e [ADR-003](../../adr/ADR-003-cadastro-local-uc06.md)
-- **Limite:** a branch da F04 ainda não foi publicada. As migrations da F03 e F04 foram aplicadas somente a bancos PostgreSQL temporários de testes, nunca ao banco de desenvolvimento.
+- **Limite:** a PR #34 ainda não foi integrada. As migrations da F03 e F04 foram aplicadas somente a bancos PostgreSQL temporários de testes, nunca ao banco de desenvolvimento.
 
 ## Escopo aprovado
 
@@ -65,5 +65,5 @@ Por decisão posterior do usuário, as fatias incluem seus endpoints HTTP e adap
 - As subissues #30, #31 e #32 foram criadas manualmente pelo usuário e confirmadas como filhas da #25.
 - `method/`, `METODO/`, `AGENTS.md`, templates e validadores canônicos não foram encontrados; gates que dependem deles ficam pendentes e serão registrados como tal.
 - F03 (#30) concluiu RED→GREEN e foi integrada pela PR #33. As evidências estão em [F03-RED-final.md](../../uc/uc06/evidencias/B/F03-RED-final.md) e [F03-GREEN-final.md](../../uc/uc06/evidencias/B/F03-GREEN-final.md).
-- F04 (#31) concluiu RED→GREEN localmente em branch própria. As evidências estão em [F04-RED-final.md](../../uc/uc06/evidencias/B/F04-RED-final.md) e [F04-GREEN-final.md](../../uc/uc06/evidencias/B/F04-GREEN-final.md).
+- F04 (#31) concluiu RED→GREEN em branch própria e está aberta para revisão na PR #34. As evidências estão em [F04-RED-final.md](../../uc/uc06/evidencias/B/F04-RED-final.md) e [F04-GREEN-final.md](../../uc/uc06/evidencias/B/F04-GREEN-final.md).
 - Não aplicar migrations ao banco de desenvolvimento sem nova autorização expressa.
