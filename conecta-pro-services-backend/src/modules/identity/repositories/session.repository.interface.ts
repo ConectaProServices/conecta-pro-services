@@ -11,4 +11,6 @@ export interface SessionRecord {
 
 export interface ISessionRepository {
   save(session: SessionRecord): Promise<SessionRecord>;
+  findByTokenHash(tokenHash: string): Promise<SessionRecord | null>;
+  revokeByTokenHash(tokenHash: string, revokedAt: Date): Promise<void>;
 }

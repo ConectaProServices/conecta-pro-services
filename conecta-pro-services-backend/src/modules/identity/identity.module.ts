@@ -12,6 +12,8 @@ import { SessionEntity } from './entities/session.orm-entity.js';
 import { TypeOrmSessionRepository } from '../../infraestructure/persistence/identity/typeorm-session.repository.js';
 import { SESSION_REPOSITORY } from './repositories/session.repository.interface.js';
 import { LoginUserService } from './services/login-user.service.js';
+import { GetCurrentUserService } from './services/get-current-user.service.js';
+import { LogoutUserService } from './services/logout-user.service.js';
 
 @Module({
   imports: [TypeOrmModule.forFeature([UserEntity, SessionEntity])],
@@ -19,6 +21,8 @@ import { LoginUserService } from './services/login-user.service.js';
   providers: [
     RegisterUserService,
     LoginUserService,
+    GetCurrentUserService,
+    LogoutUserService,
     FrontendOriginGuard,
     TypeOrmUserRepository,
     TypeOrmSessionRepository,

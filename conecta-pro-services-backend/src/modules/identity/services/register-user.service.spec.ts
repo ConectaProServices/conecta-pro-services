@@ -16,6 +16,7 @@ describe('RegisterUserService.register (UC06 F03)', () => {
         const userRepository: IUserRepository = {
             save: saveMock,
             findByEmail: vi.fn(async () => null),
+            findById: vi.fn(async () => null),
         };
         const passwordHasher: IPasswordHasher = {
             hash: hashMock,
