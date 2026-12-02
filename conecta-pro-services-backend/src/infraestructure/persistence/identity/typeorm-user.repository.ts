@@ -26,6 +26,10 @@ export class TypeOrmUserRepository implements IUserRepository {
     }
   }
 
+  findByEmail(email: string): Promise<UserAccount | null> {
+    return this.repository.findOneBy({ email });
+  }
+
   private isEmailUniqueViolation(error: unknown): boolean {
     if (typeof error !== 'object' || error === null) {
       return false;

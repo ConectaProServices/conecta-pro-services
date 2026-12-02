@@ -1,9 +1,9 @@
 # UC06 — Planejamento da autenticação real no backend
 
-- **Status:** F03 implementada e validada localmente em 2026-12-01; ainda não integrada à `main`
+- **Status:** F03 integrada à `main` pela PR #33; F04 implementada e validada localmente na branch da #31
 - **Data:** 2026-12-01
 - **Base:** [ADR-002](../../adr/ADR-002-contrato-autenticacao-real-uc06.md) e [ADR-003](../../adr/ADR-003-cadastro-local-uc06.md)
-- **Limite:** não houve commit, push, PR nem alteração de issue. A migration da F03 foi aplicada somente ao banco PostgreSQL temporário de testes, nunca ao banco de desenvolvimento.
+- **Limite:** a branch da F04 ainda não foi publicada. As migrations da F03 e F04 foram aplicadas somente a bancos PostgreSQL temporários de testes, nunca ao banco de desenvolvimento.
 
 ## Escopo aprovado
 
@@ -64,5 +64,6 @@ Por decisão posterior do usuário, as fatias incluem seus endpoints HTTP e adap
 - Origem permitida: decisão aprovada pelo usuário para usar `FRONTEND_ORIGIN`; o valor de produção será fornecido fora do repositório. Os testes usarão uma origem explícita de teste.
 - As subissues #30, #31 e #32 foram criadas manualmente pelo usuário e confirmadas como filhas da #25.
 - `method/`, `METODO/`, `AGENTS.md`, templates e validadores canônicos não foram encontrados; gates que dependem deles ficam pendentes e serão registrados como tal.
-- F03 (#30) concluiu RED→GREEN localmente. A RED HTTP/PostgreSQL validada está em [F03-RED-final.md](../../uc/uc06/evidencias/B/F03-RED-final.md); a implementação e seus resultados estão em [F03-GREEN-final.md](../../uc/uc06/evidencias/B/F03-GREEN-final.md).
-- O GREEN não integra a issue nem a `main`; seguir o fluxo de branch/PR já aprovado antes de começar F04. Não aplicar a migration ao banco de desenvolvimento sem nova autorização expressa.
+- F03 (#30) concluiu RED→GREEN e foi integrada pela PR #33. As evidências estão em [F03-RED-final.md](../../uc/uc06/evidencias/B/F03-RED-final.md) e [F03-GREEN-final.md](../../uc/uc06/evidencias/B/F03-GREEN-final.md).
+- F04 (#31) concluiu RED→GREEN localmente em branch própria. As evidências estão em [F04-RED-final.md](../../uc/uc06/evidencias/B/F04-RED-final.md) e [F04-GREEN-final.md](../../uc/uc06/evidencias/B/F04-GREEN-final.md).
+- Não aplicar migrations ao banco de desenvolvimento sem nova autorização expressa.
